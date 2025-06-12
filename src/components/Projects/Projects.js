@@ -48,8 +48,8 @@ function Projects() {
               isBlog={false}
               title="URL Shortener"
               description="A web application developed using Go that shortens lengthy URLs into concise, shareable links. This project strengthened my understanding of HTTP handling with Go’s http.Request and http.ResponseWriter, providing a fast and efficient user experience for managing and sharing URLs."
-              // ghLink="https://github.com/soumyajit4419/Editor.io"
-              // demoLink="https://editor.soumya-jit.tech/"              
+              ghLink="https://github.com/NehaBajjuri/urlShortener"
+              demoLink="https://url-shortener-ruddy-six.vercel.app/"              
             />
           </Col>
           <Col md={4} className="project-card">
