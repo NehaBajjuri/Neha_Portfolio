@@ -33,7 +33,7 @@ npm run build    # production build in build/
 | `/project` | Projects |
 | `/resume` | Resume |
 
-The host must serve `index.html` for all four addresses, because routing happens in the browser.
+Netlify publishes `main` and builds a preview for each pull request. `public/_redirects` lets all four addresses open directly, because routing happens in the browser.
 
 ## Built with
 
