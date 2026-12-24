@@ -74,7 +74,7 @@ export const skills = [
   },
   {
     group: "Data and infrastructure",
-    items: ["PostgreSQL", "MongoDB", "Docker", "Jenkins", "Argo", "JFrog Artifactory", "Linux", "Git"],
+    items: ["PostgreSQL", "MongoDB", "Kafka", "Redis", "Docker", "Jenkins", "Argo", "JFrog Artifactory", "Linux", "Git"],
   },
   {
     group: "Frontend",
