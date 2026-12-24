@@ -1,70 +1,31 @@
 import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
-import {
-  AiFillGithub,
-  AiOutlineTwitter,
- 
-} from "react-icons/ai";
-import { FaLinkedinIn } from "react-icons/fa";
+import { profile } from "../data/profile";
 
 function Footer() {
-  let date = new Date();
-  let year = date.getFullYear();
+  const { email, links, name, location } = profile;
   return (
-    <Container fluid className="footer">
-      <Row>
-        <Col md="4" className="footer-copywright">
-          <h3>Designed and Developed by Neha Bajjuri</h3>
-        </Col>
-        <Col md="4" className="footer-copywright">
-          <h3>Copyright © {year} </h3>
-        </Col>
-        <Col md="4" className="footer-body">
-          <ul className="footer-icons">
-            <li className="social-icons">
-              <a
-                href="https://github.com/nehabajjuri"
-                style={{ color: "white" }}
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <AiFillGithub />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="https://twitter.com/BajjuriNeha"
-                style={{ color: "white" }}
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <AiOutlineTwitter />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="https://www.linkedin.com/in/neha-bajjuri-473253227/"
-                style={{ color: "white" }}
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <FaLinkedinIn />
-              </a>
-            </li>
-            {/* <li className="social-icons">
-              <a
-                href="https://www.instagram.com/soumyajit4419"
-                style={{ color: "white" }}
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <AiFillInstagram />
-              </a>
-            </li> */}
+    <footer className="site-footer" id="contact">
+      <div className="container">
+        <h2>Contact</h2>
+        <p className="site-footer__lead">
+          For backend, full-stack and trading technology work, reach me by email.
+        </p>
+        <a className="site-footer__email" href={`mailto:${email}`}>
+          {email}
+        </a>
+        <div className="site-footer__base">
+          <ul className="link-row">
+            <li><a href={links.github}>GitHub</a></li>
+            <li><a href={links.linkedin}>LinkedIn</a></li>
+            <li><a href={links.twitter}>Twitter</a></li>
+            <li><a href={links.blog}>Blog</a></li>
           </ul>
-        </Col>
-      </Row>
-    </Container>
+          <p>
+            © {new Date().getFullYear()} {name}, {location}
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 }
 
