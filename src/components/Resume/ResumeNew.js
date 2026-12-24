@@ -1,54 +1,50 @@
-import React, { useState, useEffect } from "react";
-import { Container, Row } from "react-bootstrap";
-import Button from "react-bootstrap/Button";
-import Particle from "../Particle";
-import pdf from "../../Assets/../Assets/Neha_Bajjuri.pdf";
-import { AiOutlineDownload } from "react-icons/ai";
+import React, { useEffect, useRef, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
-pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
+import pdf from "../../Assets/Neha_Bajjuri.pdf";
+
+// Copied into public/ by scripts/copy-pdf-worker.js, so nothing loads from a third-party CDN.
+pdfjs.GlobalWorkerOptions.workerSrc = `${process.env.PUBLIC_URL}/pdf.worker.min.js`;
+
+const MAX_WIDTH = 860;
 
 function ResumeNew() {
-  const [width, setWidth] = useState(1200);
+  const frame = useRef(null);
+  const [width, setWidth] = useState(0);
 
+  // Fit the page to the space available, at any screen size.
   useEffect(() => {
-    setWidth(window.innerWidth);
+    const measure = () => frame.current && setWidth(Math.min(frame.current.clientWidth, MAX_WIDTH));
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
   }, []);
 
   return (
-    <div>
-      <Container fluid className="resume-section">
-        <Particle />
-        <Row style={{ justifyContent: "center", position: "relative" }}>
-          <Button
-            variant="primary"
-            href={pdf}
-            target="_blank"
-            style={{ maxWidth: "250px" }}
+    <div className="container resume">
+      <div className="page-head">
+        <h1>Resume</h1>
+        <div className="actions">
+          <a className="button button--primary" href={pdf} target="_blank" rel="noopener noreferrer">
+            Open PDF
+          </a>
+          <a className="button" href={pdf} download="Neha_Bajjuri_Resume.pdf">
+            Download PDF
+          </a>
+        </div>
+        <p className="resume__hint">The preview is small on a phone. Open the PDF to zoom in.</p>
+      </div>
+      <div className="resume__frame" ref={frame}>
+        {width > 0 && (
+          <Document
+            file={pdf}
+            loading={<p className="resume__note">Loading resume…</p>}
+            error={<p className="resume__note">The preview didn’t load. Use Open PDF above.</p>}
           >
-            <AiOutlineDownload />
-            &nbsp;Download CV
-          </Button>
-        </Row>
-
-        <Row className="resume">
-          <Document file={pdf} className="d-flex justify-content-center">
-            <Page pageNumber={1} scale={width > 786 ? 1.7 : 0.6} />
+            <Page pageNumber={1} width={width} renderTextLayer={false} />
           </Document>
-        </Row>
-
-        <Row style={{ justifyContent: "center", position: "relative" }}>
-          <Button
-            variant="primary"
-            href={pdf}
-            target="_blank"
-            style={{ maxWidth: "250px" }}
-          >
-            <AiOutlineDownload />
-            &nbsp;Download CV
-          </Button>
-        </Row>
-      </Container>
+        )}
+      </div>
     </div>
   );
 }

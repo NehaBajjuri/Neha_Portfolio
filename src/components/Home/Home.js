@@ -1,48 +1,103 @@
 import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
-import homeLogo from "../../Assets/freepik-export-2024071717044191dv.png";
-import Particle from "../Particle";
-
-
+import { Link } from "react-router-dom";
+import Section from "../shared/Section";
+import ExperienceItem from "../About/ExperienceItem";
+import FeaturedProject from "../Projects/FeaturedProject";
+import { experience, profile, skills } from "../../data/profile";
+import { projects } from "../../data/projects";
 
 function Home() {
+  const featured = projects.filter((p) => p.featured);
+  const others = projects.filter((p) => !p.featured);
+
   return (
-    <section>
-      <Container fluid className="home-section" id="home">
-        <Particle />
-        <Container className="home-content">
-          <Row>
-            <Col md={7} className="home-header">
-              <h1 style={{ paddingBottom: 15 }} className="heading">
-                Hi There!{" "}
-                <span className="wave" role="img" aria-labelledby="wave">
-                  👋🏻
-                </span>
-              </h1>
+    <>
+      <div className="hero container">
+        <div className="hero__main">
+          <h1>{profile.headline}</h1>
+          <p className="hero__intro">{profile.intro}</p>
+          <div className="actions">
+            <Link className="button button--primary" to="/#projects">
+              View projects
+            </Link>
+            <Link className="button" to="/resume">
+              Resume
+            </Link>
+          </div>
+        </div>
+        <dl className="facts">
+          <div>
+            <dt>Now</dt>
+            <dd>
+              {experience[0].role}
+              <span>{experience[0].company}</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Before</dt>
+            <dd>
+              {experience[1].role}
+              <span>{experience[1].company}</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>
+              Go services, APIs, load testing
+              <span>FIX and trading workflows</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Find me</dt>
+            <dd className="facts__links">
+              <a href={profile.links.github}>GitHub</a>
+              <a href={profile.links.linkedin}>LinkedIn</a>
+              <a href={`mailto:${profile.email}`}>Email</a>
+            </dd>
+          </div>
+        </dl>
+      </div>
 
-              <h1 className="heading-name">
-                I'M
-                <strong className="main-name"> NEHA BAJJURI </strong>
-              </h1>
+      <Section title="Experience" intro={<Link to="/about">Full experience and education</Link>}>
+        {experience.map((job) => (
+          <ExperienceItem key={job.company} job={job} />
+        ))}
+      </Section>
 
-              <div style={{ padding: 50, textAlign: "left" }}>
-                {/* <Type /> */}
-              </div>
-            </Col>
+      <section className="section" id="projects">
+        <div className="container">
+          <div className="section__bar">
+            <h2>Projects</h2>
+            <Link to="/project">All {projects.length} projects</Link>
+          </div>
+          {featured.map((project) => (
+            <FeaturedProject key={project.id} project={project} />
+          ))}
+          <ul className="index">
+            {others.map((p) => (
+              <li key={p.id}>
+                <Link to={`/project#${p.id}`}>
+                  <span className="index__title">{p.title}</span>
+                  <span className="index__summary">{p.summary}</span>
+                  <span className="index__stack">{p.stack.slice(0, 3).join(", ")}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-            <Col md={5} style={{ paddingBottom: 20 }}>
-              <img
-                src={homeLogo}
-                alt="home pic"
-                className="img-fluid"
-                style={{ maxHeight: "450px" }}
-              />
-            </Col>
-          </Row>
-        </Container>
-      </Container>
-      {/* <Home2 /> */}
-    </section>
+      <Section id="skills" title="Skills">
+        <dl className="skills">
+          {skills.map(({ group, items }) => (
+            <div key={group}>
+              <dt>{group}</dt>
+              <dd>{items.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+    </>
   );
 }
 
