@@ -4,7 +4,7 @@ import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import pdf from "../../Assets/Neha_Bajjuri.pdf";
 
 // Copied into public/ by scripts/copy-pdf-worker.js, so nothing loads from a third-party CDN.
-pdfjs.GlobalWorkerOptions.workerSrc = `${process.env.PUBLIC_URL}/pdf.worker.min.js`;
+pdfjs.GlobalWorkerOptions.workerSrc = `${process.env.PUBLIC_URL}/pdf.worker.min.mjs`;
 
 const MAX_WIDTH = 860;
 

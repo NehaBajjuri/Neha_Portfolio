@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from "react";
-import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router";
 import NavBar from "./components/Navbar";
 import Home from "./components/Home/Home";
 import About from "./components/About/About";

@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import Section from "../shared/Section";
 import ExperienceItem from "../About/ExperienceItem";
 import FeaturedProject from "../Projects/FeaturedProject";
