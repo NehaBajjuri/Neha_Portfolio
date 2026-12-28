@@ -79,7 +79,7 @@ function Home() {
                 <Link to={`/project#${p.id}`}>
                   <span className="index__title">{p.title}</span>
                   <span className="index__summary">{p.summary}</span>
-                  <span className="index__stack">{p.stack.slice(0, 3).join(", ")}</span>
+                  <span className="index__stack">{p.stack?.slice(0, 3).join(", ")}</span>
                 </Link>
               </li>
             ))}

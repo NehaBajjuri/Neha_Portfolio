@@ -3,7 +3,7 @@ export const profile = {
   location: "Hyderabad, India",
   headline: "Building reliable backend and financial systems.",
   intro:
-    "I work on performance engineering for electronic trading applications at Bank of America, and build backend services and automation tools. Before that, I interned at PayPal on release automation.",
+    "I’m a backend engineer at Bank of America, where I build internal tools and automation for electronic trading systems, from workload configuration to calculating end-to-end latency from FIX messages. Before that, I interned at PayPal and built a Go microservice that automated release promotion for around 550 C++ applications.",
   email: "nehabajjuri244@gmail.com",
   links: {
     github: "https://github.com/NehaBajjuri",

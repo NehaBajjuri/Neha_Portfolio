@@ -44,6 +44,14 @@ export const projects = [
     repo: github("InkedInsights-React"),
   },
   {
+    id: "decentralised-storage",
+    title: "Decentralised Cloud Storage",
+    category: "Blockchain / Web3",
+    status: "College project",
+    year: "2025",
+    summary: "Distributed file storage backed by smart contracts.",
+  },
+  {
     id: "chatwell",
     title: "ChatWell",
     category: "Conversational AI",
