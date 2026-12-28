@@ -15,7 +15,7 @@ function FeaturedProject({ project }) {
         <Tags items={project.stack} />
         {project.repo && (
           <p>
-            <a href={project.repo}>
+            <a href={project.repo} target="_blank" rel="noopener noreferrer">
               View code<span className="visually-hidden"> for {project.title}</span>
             </a>
           </p>

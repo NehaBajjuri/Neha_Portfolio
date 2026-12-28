@@ -15,10 +15,10 @@ function Footer() {
         </a>
         <div className="site-footer__base">
           <ul className="link-row">
-            <li><a href={links.github}>GitHub</a></li>
-            <li><a href={links.linkedin}>LinkedIn</a></li>
-            <li><a href={links.twitter}>Twitter</a></li>
-            <li><a href={links.blog}>Blog</a></li>
+            <li><a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href={links.twitter} target="_blank" rel="noopener noreferrer">Twitter</a></li>
+            <li><a href={links.blog} target="_blank" rel="noopener noreferrer">Blog</a></li>
           </ul>
           <p>
             © {new Date().getFullYear()} {name}, {location}

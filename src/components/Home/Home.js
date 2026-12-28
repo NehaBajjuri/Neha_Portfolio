@@ -50,8 +50,8 @@ function Home() {
           <div>
             <dt>Find me</dt>
             <dd className="facts__links">
-              <a href={profile.links.github}>GitHub</a>
-              <a href={profile.links.linkedin}>LinkedIn</a>
+              <a href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a href={`mailto:${profile.email}`}>Email</a>
             </dd>
           </div>

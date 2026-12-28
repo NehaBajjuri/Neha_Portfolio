@@ -8,7 +8,7 @@ function Projects() {
     <>
       <div className="page-head container">
         <h1>Projects</h1>
-        <p>Trading and fintech systems first, then full-stack and backend work. Open “How it works” for the technical detail.</p>
+        <p>Trading systems first, then full-stack and backend work. Open “How it works” for the technical detail.</p>
       </div>
       <section className="section" aria-label="All projects">
         <div className="container">
