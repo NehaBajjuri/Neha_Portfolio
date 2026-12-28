@@ -8,7 +8,7 @@ function FeaturedProject({ project }) {
     <article className="feature" id={project.id}>
       <div className="feature__text">
         <p className="meta">
-          {project.category}, {project.status.toLowerCase()}
+          {project.category}, {project.status.toLowerCase()}{project.year && `, ${project.year}`}
         </p>
         <h3>{project.title}</h3>
         <p>{project.summary}</p>

@@ -14,7 +14,7 @@ function ProjectCard({ project }) {
         )}
       </div>
       <p className="meta">
-        {project.category}, {project.status.toLowerCase()}
+        {project.category}, {project.status.toLowerCase()}{project.year && `, ${project.year}`}
       </p>
       <h3>{project.title}</h3>
       <p>{project.summary}</p>
