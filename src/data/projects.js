@@ -49,7 +49,18 @@ export const projects = [
     category: "Blockchain / Web3",
     status: "College project",
     year: "2025",
-    summary: "Distributed file storage backed by smart contracts.",
+    summary:
+      "A file storage app that uses an Ethereum wallet as the login and stores files on IPFS, so every upload gets a permanent content address that anyone can fetch.",
+    flow: [["Connect wallet"], ["Hash file"], ["Pin to IPFS"], ["Fetch by CID"]],
+    stack: ["React", "ethers.js", "IPFS", "Pinata", "Web Crypto API", "Jest"],
+    details: [
+      ["Identity", "There are no accounts or passwords. The connected Ethereum wallet is the identity, and the app follows account and network changes as they happen."],
+      ["Uploads", "Each file is hashed with SHA-256 in the browser, so a file already in the library is skipped. Uploads show progress and can be cancelled."],
+      ["Storage", "Files are pinned on IPFS through Pinata with a CIDv1 content identifier. Because the CID is the hash of the file, the content can’t change without the CID changing."],
+      ["Library", "Each wallet has its own file list with search and sorting, which can be exported and imported as JSON to move it between devices."],
+      ["Limits", "Nothing is written on chain yet, and files on IPFS are public. Client-side encryption and an on-chain file registry are planned."],
+    ],
+    repo: "https://github.com/NehaBajjuri/Decentralized_Storage/tree/feature/ipfs-storage-app",
   },
   {
     id: "chatwell",
